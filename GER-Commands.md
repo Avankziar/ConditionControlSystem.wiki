@@ -14,7 +14,7 @@ Bei Befehlen werden immer Zeichen eingesetzt um Zustände zu beschreiben. Hier f
 |Benutzung|Beschreibung|
 |---------|---------|
 |/ccs|InfoBefehl für alle Befehle des CCS Plugins, welche man selbst die Permission für hat.|
-|/bmc add &lt;Condition&gt; &lt;Spieler&gt; &lt;global/server:servername/world:servername:weltname&gt; &lt;Wert&gt; &lt;0/dd-HH:mm&gt; &lt;Interner Grund&gt; &lt;Grund...&gt;|Fügt dem angegeben Spieler eine Condition hinzu.|
-|/bmc entry [Seite] [Spielername] [global/server/world]|Listet alle aktiven Condition des Spielers mit Hovererklärung auf.|
-|/bmc registered [Seite]|Listet alle Pluginbasierende registrierte Boni/Mali auf.|
-|/bmc remove &lt;Condition&gt;&lt;Spieler&gt; &lt;Interner Grund&gt;|Entfernt dem angegeben Spieler einen Condition.|
+|/ccs add &lt;Condition&gt; &lt;Spieler&gt; &lt;global/server:servername/world:servername:weltname&gt; &lt;Wert&gt; &lt;0/dd-HH:mm&gt; &lt;Interner Grund&gt; &lt;Grund...&gt;|Fügt dem angegeben Spieler eine Condition hinzu.|
+|/ccs entry [Seite] [Spielername] [global/server/world]|Listet alle aktiven Condition des Spielers mit Hovererklärung auf.|
+|/ccs registered [Seite]|Listet alle Pluginbasierende registrierte Condition auf.|
+|/ccs remove &lt;Condition&gt;&lt;Spieler&gt; &lt;Interner Grund&gt;|Entfernt dem angegeben Spieler einen Condition.|
