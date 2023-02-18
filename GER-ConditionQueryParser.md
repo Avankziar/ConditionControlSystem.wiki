@@ -99,7 +99,7 @@ Als Variabeln für ConditionQueryParse gibt es 3 Möglichkeiten:
 
 3. Die reservierten Variabeln.
 |Variabelname|Beschreibung|
-|------|------|
+|---------|---------|
 |AbsorptionAmount||
 |AllowFlight||
 |ArrowCooldown||
