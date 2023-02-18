@@ -93,11 +93,11 @@ Methode 2 händelt dann die eigentliche Komplexe Abfrage. Anders zu der SimpleCo
 # ConditionVariable
 Als Variabeln für ConditionQueryParse gibt es 3 Möglichkeiten:
 
-1. PlaceholderAPI, für diese muss die eigentliche Variabel mit einem % anfangen und aufhören.
+- PlaceholderAPI, für diese muss die eigentliche Variabel mit einem % anfangen und aufhören.
 
-2. Condition als Enträge durch das Condition Interface. Diese können heißen wie sie wollen, jedoch gibt es auch reservierte Begriffe, die nicht gehen. Somit wäre es anzuraten die Condition immer "deinpluginname-derEigentlicheBegriff" zu schreiben.
+- Condition als Enträge durch das Condition Interface. Diese können heißen wie sie wollen, jedoch gibt es auch reservierte Begriffe, die nicht gehen. Somit wäre es anzuraten die Condition immer "deinpluginname-derEigentlicheBegriff" zu schreiben.
 
-3. Die reservierten Variabeln.<br>
+-  Die reservierten Variabeln.<br>
 |Variabelname|Beschreibung|
 |---------|---------|
 |AbsorptionAmount||
