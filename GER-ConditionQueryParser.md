@@ -90,3 +90,4 @@ Diese Zeile hier, handhabt, dass die Abfrage als Event mit dem Pluginnamen "here
 
 Methode 2 händelt dann die eigentliche Komplexe Abfrage. Anders zu der SimpleConditionQuery handhabt es seine Variabeln als HashMap mit Key und Value als String. Das bedeutet, dass hier auch externe Variabeln verarbeitet werden können. Mehr dazu weiter unten.
 
+# ConditionVariable
