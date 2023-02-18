@@ -97,7 +97,7 @@ Als Variabeln für ConditionQueryParse gibt es 3 Möglichkeiten:
 
 2. Condition als Enträge durch das Condition Interface. Diese können heißen wie sie wollen, jedoch gibt es auch reservierte Begriffe, die nicht gehen. Somit wäre es anzuraten die Condition immer "deinpluginname-derEigentlicheBegriff" zu schreiben.
 
-3. Die reservierten Variabeln.
+3. Die reservierten Variabeln.<br>
 |Variabelname|Beschreibung|
 |---------|---------|
 |AbsorptionAmount||
