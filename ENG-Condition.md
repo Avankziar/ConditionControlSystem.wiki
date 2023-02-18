@@ -1,5 +1,5 @@
 # What is a Condition
-A condition is simply an entry. This entry is stored as text. However, this entry can be stored as truth value(true/false), as integer(10) and floating point number(10.00) or of course as text(One or more words and characters). For each condition name and playerUUID you can now store several conditions. All entered conditions will be taken into account, if you query them with the [[ConditionQueryParser|GER-ConditionQueryParser]]. (More there)
+A condition is simply an entry. This entry is stored as text. However, this entry can be stored as truth value(true/false), as integer(10) and floating point number(10.00) or of course as text(One or more words and characters). For each condition name and playerUUID you can now store several conditions. All entered conditions will be taken into account, if you query them with the [[ConditionQueryParser|ENG-ConditionQueryParser]]. (More there)
 
 # How to register a condition
 To register/create a Condition only goes through the [Interface Condition](https://github.com/Avankziar/InterfaceHub/blob/main/src/main/java/me/avankziar/ifh/general/condition/Condition.java) in the IFH connection.
