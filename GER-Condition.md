@@ -28,7 +28,7 @@ public void addConditionEntry(UUID uuid, String conditionName, String value, Str
 
 @param uuid, ist die UUID des Spielers.
 
-@param conditionName, ist der Bonus/Malus interne Name.
+@param conditionName, ist der Condition interne Name.
 
 @param value, ist der Wert welchem den Spieler additiv oder multiplikativ hinzugefügt werden soll. (Je nach genutzer Methode).
 
