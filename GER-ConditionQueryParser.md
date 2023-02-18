@@ -91,3 +91,67 @@ Diese Zeile hier, handhabt, dass die Abfrage als Event mit dem Pluginnamen "here
 Methode 2 händelt dann die eigentliche Komplexe Abfrage. Anders zu der SimpleConditionQuery handhabt es seine Variabeln als HashMap mit Key und Value als String. Das bedeutet, dass hier auch externe Variabeln verarbeitet werden können. Mehr dazu weiter unten.
 
 # ConditionVariable
+Als Variabeln für ConditionQueryParse gibt es 3 Möglichkeiten:
+
+1. PlaceholderAPI, für diese muss die eigentliche Variabel mit einem % anfangen und aufhören.
+
+2. Condition als Enträge durch das Condition Interface. Diese können heißen wie sie wollen, jedoch gibt es auch reservierte Begriffe, die nicht gehen. Somit wäre es anzuraten die Condition immer "deinpluginname-derEigentlicheBegriff" zu schreiben.
+
+3. Die reservierten Variabeln.
+|Variabelname|Beschreibung|
+|------|------|
+|AbsorptionAmount||
+|AllowFlight||
+|ArrowCooldown||
+|ArrowsInBody||
+|AttackCooldown||
+|CanPickupItems||
+|ClientViewDistance||
+|Exhaustion||
+|Exp||
+|EyeHeight||
+|FallDistance||
+|FireTicks||
+|FoodLevel||
+|Health||
+|Level||
+|MaxHealth||
+|RemainingAir||
+|SaturatedRegenRate||
+|StarvationRate||
+|TotalExperience||
+|UnsaturatedRegenRate||
+|WalkSpeed||
+|CustomName||
+|DisplayName||
+|PlayerName||
+|Server||
+|PlayerUUID||
+|World||
+|isBanned||
+|isBlocking||
+|isClimbing||
+|isCollidable||
+|isCustomNameVisible||
+|isDead||
+|isFlying||
+|isFrozen||
+|isGliding||
+|isGlowing||
+|isHandRaised||
+|isInsideVehicle||
+|isInvisible||
+|isInvulnerable||
+|isInWater||
+|isOnline||
+|isOp||
+|isRiptiding||
+|isSilent||
+|isSleeping||
+|isSleepingIgnored||
+|isSneaking||
+|isSprinting||
+|isSwimming||
+|isVisualFire||
+|isWhitelisted||
+|hasGravity||
