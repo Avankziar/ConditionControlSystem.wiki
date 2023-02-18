@@ -48,12 +48,11 @@ Anzumerken sein, bei der Anwendung dieser Methode kann diese "null" als Wert rau
 ## BranchedConditionQuery
 Die Hauptmethode ist die BranchedConditionQuery. Sie besteht aus 2 Möglichkeiten:
 ```
-public ArrayList<String> parseBranchedConditionQuery(UUID uuid, ArrayList<String> conditionQuery_Vars_Output_List,
-			boolean asEvent, String pluginnameForPossibleEvent)
+public ArrayList<String> parseBranchedConditionQuery(UUID uuid, UUID uuidTwo ArrayList<String> conditionQuery_Vars_Output_List)
 
 und 
 
-public ArrayList<String> parseBranchedConditionQuery(UUID uuid, ArrayList<String> conditionQueryList,
+public ArrayList<String> parseBranchedConditionQuery(UUID uuid, UUID uuidTwo ArrayList<String> conditionQueryList,
 			LinkedHashMap<String, String> variables, LinkedHashMap<String, ArrayList<String>> outputOptions,
 			boolean asEvent, String pluginnameForPossibleEvent)
 ```
@@ -64,17 +63,30 @@ ConditionQuery:
 - if:(a && b || c):abc_def.ddd
 - elseif:(a && b && c) || d:abc_def.eee
 - else:(d || e) && f):abc_def.fff
-- output:cmd:/warp p
-- output:spigotcmd:/warp p
-- output:bungeecmd:/warp p
-- output:event:pluginname:blub_bla
+- output:abc_def.ddd:cmd:/warp p
+- output:abc_def.eee:spigotcmd:/warp p
+- output:abc_def.fff:cmd:/give %player% 1 Stone
+- output:abc_def.fff:bungeecmd:/warp p
+- event:herepluginname
 - a:true
 - b:10:>:5
 - c:Evan:eq:Todd
-- d:var=sale-shop_creation_amount_:>:5
-- e:var=sale-shop_creation:==:true
-- f:var=PlayerName:eq:Avankziar
+- d:var1=sale-shop_creation_amount_:>:5
+- e:var1=sale-shop_creation:==:true
+- f:var2=PlayerName:eq:Avankziar
 ```
-Nun wie wird vorgegangen? Zuerst wird alles nach Abfrage(if, elseif und else), Variable(a:.... etc.) und nach Ausgabe(output:...) sortiert. Danach werden die 
+Nun wie wird vorgegangen? Zuerst wird alles nach Abfrage(if, elseif und else), Variable(a:.... etc.) und nach Ausgabe(output:...) sortiert. Danach werden die Variabeln in Boolische Werte umgewandelt. Dabei gilt, wenn "var1=" oder "var2=" hinter einer Variabeln Deklarierung steht, ist das eine Benuzterdefinierte Variabel ("var1=" steht dafür, diese Variabel für die erste UUID aufzulöschen. "var2=" ist für die uuidTwo gemeint. Das ermöglicht auch einen Vergleich zwischen zwei Spieler. Beide UUID können aber null sein.). Alles was nach "var1=" oder "var2=" steht, wird versucht in den Condition als Eintrag zu finden. Sollte die Condition gefunden sein, so wird noch geschaut, ob dies mit dem gleiche Namen als Bonus/Malus im gleichnamigen Interface hinterlegt war. Falls ja, werden dann diese dann auch mitgenommen. Sollte die Variable nach "var1=" oder "var2=" mit einem % starten und enden, versucht das System eine Placeholder von der PlaceholderAPI zu füllen. Sollte die Variabel nicht aufgelöst werden konnte, so bleibt der Text ohne "var1=" oder "var2=" dort stehen.
+
+Wenn alle Variabel nun aufgelöst werden, wird mit der Auflösung der Abfrage, bspw. "if:(a && b || c):abc_def.ddd", begonnen. Sollte nun die Abfrage zutreffen, wird der Teil "abc_def.ddd" als Text zurückgegeben. Theoretisch kann das Plugin den Rückgabetext auch in ein Event verpacken und dies auslösen (Namentlich [ConditionQueryOutputEvent](https://github.com/Avankziar/InterfaceHub/blob/main/src/main/java/me/avankziar/ifh/spigot/event/misc/ConditionQueryOutputEvent.java)). Es als Event auszugeben, hat den Vorteil, dass andere Plugins, die dieses Event abhören nun darauf reagieren könnten. Bei beiden Ausgängen wird ist die UUID und die Ausgabe (als ArrayListe) vorhanden. Damit kann dann gearbeitet werden.
+```
+- output:abc_def.ddd:cmd:/warp p
+```
+Im übrigen, alles was hinter dem Zweiten : steht ist egal. Es muss nur mindestens 2 : geben (Sprich hier nach "output:abc_def.ddd:"), und vor und hinter alle : etwas stehen um eingeordnet zu werden(Also minimum "output:abc_def.ddd:cmd" muss da stehen). Desweiteren, wird in allen "output" Zeilen kein Replacer ersetzt. Dies müssten die anderen Plugins machen!
+
+```
+- event:herepluginname
+```
+Diese Zeile hier, handhabt, dass die Abfrage als Event mit dem Pluginnamen "herepluginname" ausgegeben wird. Die angegebene UUID wird ebenfalls mitgeliefert.
 
 Methode 2 händelt dann die eigentliche Komplexe Abfrage. Anders zu der SimpleConditionQuery handhabt es seine Variabeln als HashMap mit Key und Value als String. Das bedeutet, dass hier auch externe Variabeln verarbeitet werden können. Mehr dazu weiter unten.
+
