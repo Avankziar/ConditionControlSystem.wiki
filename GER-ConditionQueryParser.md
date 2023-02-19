@@ -97,7 +97,7 @@ PlaceholderAPI, für diese muss die eigentliche Variabel mit einem % anfangen un
 
 Condition als Enträge durch das Condition Interface. Diese können heißen wie sie wollen, jedoch gibt es auch reservierte Begriffe, die nicht gehen. Somit wäre es anzuraten die Condition immer "deinpluginname-derEigentlicheBegriff" zu schreiben.
 
-Die reservierten Variabeln.
+Die reservierten Variabeln. Die meisten Variabeln sind genau das, was sie aussagen. Nachzulesen fast alle [hier](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Player.html). Diese sind bei der Beschreibung leer.
 |Variabelname|Beschreibung|
 |---------|---------|
 |AbsorptionAmount||
@@ -108,7 +108,7 @@ Die reservierten Variabeln.
 |CanPickupItems||
 |ClientViewDistance||
 |Exhaustion||
-|Exp||
+|Exp|Die gesamte Exp des Spielers. (Nicht der Fortschritt zum nächsten Level)|
 |EyeHeight||
 |FallDistance||
 |FireTicks||
@@ -125,9 +125,9 @@ Die reservierten Variabeln.
 |CustomName||
 |DisplayName||
 |PlayerName||
-|Server||
+|Server|Der Server auf dem sich der Spieler befindet.|
 |PlayerUUID||
-|World||
+|World|Die Welt auf dem sich der Spieler befindet.|
 |isBanned||
 |isBlocking||
 |isClimbing||
